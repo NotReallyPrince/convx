@@ -12,6 +12,7 @@ import android.os.SystemClock
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import com.convx.music.di.ValueProvider
 import com.convx.music.extensions.metadata
 import com.convx.music.extensions.toMediaItem
 import com.convx.music.jam.JamManager
@@ -43,8 +44,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** A song as the web player describes it; the id is a YouTube video id on both sides. */
 @Serializable
@@ -80,11 +79,10 @@ data class SyncState(
     val repeat: String = "off",
 )
 
-@Singleton
-class DeviceSyncPlayback @Inject constructor(
+class DeviceSyncPlayback(
     private val client: DeviceSyncClient,
-    private val listenTogether: dagger.Lazy<ListenTogetherManager>,
-    private val jam: dagger.Lazy<JamManager>,
+    private val listenTogether: ValueProvider<ListenTogetherManager>,
+    private val jam: ValueProvider<JamManager>,
 ) {
     /** The output's playback, as last heard, for showing and steering it from here. */
     data class Remote(

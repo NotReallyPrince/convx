@@ -78,7 +78,7 @@ jobs:
         # The 16 GB runner can give R8 the full JIT and a parallel GC.
         run: |
           ./gradlew "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -XX:ReservedCodeCacheSize=256m -Dfile.encoding=UTF-8" \
-            assembleUniversalGmsRelease \
+            assembleUniversalGmsRelease -PgithubUpdater=true \
             --no-configuration-cache --console=plain --warning-mode summary -x lint
 
       - name: Publish GitHub release
@@ -95,8 +95,13 @@ jobs:
           ls -la dist
           NOTES=".github/release-notes/${VERSION}.md"
           test -f "$NOTES" || NOTES=/dev/null
+          # The in-app updater (2.2.0 on) reads this file; versionCode must match app/build.gradle.kts.
+          . ./version.properties
+          CODE=$(( (VERSION_MAJOR * 10000 + VERSION_MINOR * 100 + VERSION_PATCH) * 10000 + 9999 ))
+          python3 tools/publish_updater_metadata.py --version "$VERSION" --display-version "$TAG" --version-code "$CODE" \
+            --release-notes "$NOTES" --output dist/updater.json "dist/convx-${VERSION}.apk"
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.apk --repo "${{ github.repository }}" --clobber
+            gh release upload "$TAG" dist/*.apk dist/updater.json --repo "${{ github.repository }}" --clobber
           else
-            gh release create "$TAG" dist/*.apk --repo "${{ github.repository }}" --title "Convx ${VERSION}" --notes-file "$NOTES" --latest
+            gh release create "$TAG" dist/*.apk dist/updater.json --repo "${{ github.repository }}" --title "Convx ${VERSION}" --notes-file "$NOTES" --latest
           fi

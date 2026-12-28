@@ -18,12 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,21 +29,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.convx.music.R
 import com.convx.music.devicesync.DeviceSyncPlayback
-import com.convx.music.di.DeviceSyncEntryPoint
 import com.convx.music.ui.component.SymbolIcon
 import com.convx.music.ui.component.shapes.ContinuousRoundedRectangle
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.ios.compat.Text
 import com.convx.music.ui.ios.component.IosCheckmark
-import dagger.hilt.android.EntryPointAccessors
+import org.koin.compose.koinInject
 
 @Composable
-fun rememberDeviceSyncPlayback(): DeviceSyncPlayback {
-    val context = LocalContext.current.applicationContext
-    return remember(context) {
-        EntryPointAccessors.fromApplication(context, DeviceSyncEntryPoint::class.java).deviceSyncPlayback()
-    }
-}
+fun rememberDeviceSyncPlayback(): DeviceSyncPlayback = koinInject()
 
 /**
  * The account's other devices as outputs, below the local ones. Picking one moves the music

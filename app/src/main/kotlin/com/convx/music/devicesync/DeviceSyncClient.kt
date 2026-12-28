@@ -11,8 +11,6 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.os.Build
-import com.convx.music.di.ApplicationScope
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -54,13 +52,10 @@ import timber.log.Timber
 import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class DeviceSyncClient @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @ApplicationScope private val scope: CoroutineScope,
+class DeviceSyncClient(
+    private val context: Context,
+    private val scope: CoroutineScope,
 ) {
     enum class Status { SignedOut, Connecting, Connected, Disabled, Offline }
 

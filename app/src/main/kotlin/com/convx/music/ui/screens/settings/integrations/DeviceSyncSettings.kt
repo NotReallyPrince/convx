@@ -25,7 +25,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -42,16 +41,14 @@ import com.convx.music.ui.ios.compat.OutlinedTextField
 import com.convx.music.ui.ios.compat.Text
 import com.convx.music.ui.ios.compat.TextButton
 import com.convx.music.ui.screens.settings.SettingsPage
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
-import javax.inject.Inject
+import org.koin.androidx.compose.koinViewModel
 
-@HiltViewModel
-class DeviceSyncSettingsViewModel @Inject constructor(
+class DeviceSyncSettingsViewModel(
     private val client: DeviceSyncClient,
 ) : ViewModel() {
     val state: StateFlow<DeviceSyncClient.State> = client.state
@@ -91,7 +88,7 @@ class DeviceSyncSettingsViewModel @Inject constructor(
 fun DeviceSyncSettings(
     navController: NavController,
     @Suppress("UNUSED_PARAMETER") scrollBehavior: TopAppBarScrollBehavior,
-    viewModel: DeviceSyncSettingsViewModel = hiltViewModel(),
+    viewModel: DeviceSyncSettingsViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isPairing by viewModel.isPairing.collectAsStateWithLifecycle()

@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.convx.music.core.updater.releaseApkName
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
@@ -43,7 +42,7 @@ object UpdateNotificationHelper {
         val apkUrl = if (versionName.contains("nightly", ignoreCase = true)) {
             "https://nightly.link/NotReallyPrince/convx/workflows/nightly.yml/main/convx-gms-nightly.zip"
         } else {
-            "https://github.com/NotReallyPrince/convx/releases/download/$versionName/${releaseApkName(versionName)}"
+            "https://github.com/NotReallyPrince/convx/releases/download/$versionName/convx-${versionName.removePrefix("v")}.apk"
         }
         val intent = Intent(Intent.ACTION_VIEW, apkUrl.toUri())
 
